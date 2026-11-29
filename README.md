@@ -47,7 +47,7 @@ lib/
   content.ts        # formação, fases da vida, procedimentos e perguntas
   gallery.ts        # lista de fotos e vídeos da galeria
   hero-photo.json   # gerado por npm run foto-hero
-  keep-in-place.ts  # mantém o item aberto no lugar da tela
+  reveal-opened.ts  # desce a tela quando algo aberto passa do fim
   base-path.ts      # prefixa arquivos com o basePath do GitHub Pages
 public/
   design/, images/, logo/

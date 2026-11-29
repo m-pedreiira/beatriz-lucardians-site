@@ -41,6 +41,7 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 - Começa em "Infância" ao abrir o site e sempre que "Atendimentos" é escolhido no menu.
 - Fica claro que dá para clicar: cada ponto da linha mostra uma miniatura da fase, há setas para a fase anterior e a próxima, e a frase "Clique em uma fase para conhecer" aparece acima da linha.
 - As 7 fases e seus textos atuais, sem reescrever. Texto de no mínimo 16 px no celular.
+- No celular, o espaço acima da ilustração é igual em todas as fases (o mesmo de "Infância").
 
 ## R5 — Galeria
 
@@ -48,12 +49,17 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 - Carrossel com a foto do centro em destaque e as vizinhas ao lado, com fotos e vídeos a partir de uma lista de dados e carregamento sob demanda.
 - Passa sozinho, mesmo com o mouse em cima, com botão de pausar. Espera durante o uso por teclado e com a foto ampliada, e não passa quando há "reduzir movimento".
 - Navegação por setas, pontos, arrasto (mouse ou dedo) e teclado.
-- Imagem abre ampliada; fecha por botão, Esc ou clique fora. Vídeo com controles, sem tocar sozinho com som.
+- Imagem abre ampliada; fecha por botão, Esc ou clique fora.
+- O vídeo do centro começa sozinho, sem som, quando a galeria está na tela, e o carrossel só passa quando ele termina. O botão de pausar para o vídeo e a rotação.
+- Com "reduzir movimento", ou quando o aparelho bloqueia o início automático (ex.: modo de pouca energia do iPhone), aparecem a capa e o botão de tocar.
+- Ao ampliar, o vídeo tem controles e começa a tocar com som, porque a pessoa clicou nele.
 
 ## R6 — Procedimentos em cards
 
 - Cada card mostra ícone e título; a descrição completa aparece ao passar o mouse ou por clique, toque, Enter ou Espaço.
 - Ícones de traço fino, de uma única biblioteca. O card aberto não cobre vizinhos nem corta texto.
+- Os cards abertos por clique ou toque continuam abertos até serem clicados de novo; abrir um não fecha nem desloca os que estão acima.
+- A tela nunca rola para cima sozinha. Só desce, o mínimo necessário, se a descrição aberta passar do fim.
 
 ## R7 — Perguntas frequentes
 
@@ -65,3 +71,9 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 - Sem ampliação por IA, filtros ou edição de aparência.
 - Servida em vários tamanhos e formatos modernos a partir de um arquivo original.
+
+## R9 — Sobre e fotos no celular
+
+- No celular, a ordem em "Sobre" é: título, foto, texto.
+- No celular, a foto da abertura e a de "Sobre" são pequenas, em torno de 40% a 45% da largura da tela (referência: site do Dr. André Rufino).
+- O link do currículo se chama "Currículo Científico (Lattes)".

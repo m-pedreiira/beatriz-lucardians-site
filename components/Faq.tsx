@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { faq, type Dot } from "@/lib/content";
+import { revealOpened } from "@/lib/reveal-opened";
 import Reveal from "./Reveal";
 import RichText from "./RichText";
 import SectionLabel from "./SectionLabel";
@@ -12,17 +13,6 @@ const dotColors: Record<Dot, string> = {
   gold: "bg-gold",
   sky: "bg-sky",
 };
-
-// If an opened answer runs past the bottom of the screen, scrolls down just enough to
-// show it, never pushing its question under the header. The page never scrolls back up.
-function revealAnswer(item: HTMLElement) {
-  const { top, bottom } = item.getBoundingClientRect();
-  const header = document.querySelector("header > div")?.clientHeight ?? 0;
-  const distance = Math.min(bottom - window.innerHeight + 16, top - header - 8);
-  if (distance <= 0) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollBy({ top: distance, behavior: reduced ? "instant" : "smooth" });
-}
 
 export default function Faq() {
   // Answers stay open until clicked again, so opening one never moves the questions above.
@@ -80,7 +70,7 @@ export default function Faq() {
                     aria-labelledby={`pergunta-${i}`}
                     onTransitionEnd={(e) => {
                       const grew = e.target === e.currentTarget && e.propertyName === "grid-template-rows";
-                      if (open && grew) revealAnswer(e.currentTarget.closest("li")!);
+                      if (open && grew) revealOpened(e.currentTarget.closest("li")!);
                     }}
                     className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
                       open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"

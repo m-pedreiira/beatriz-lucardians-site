@@ -27,7 +27,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 md:grid-cols-[542fr_490fr] md:px-10 lg:my-auto lg:py-3">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-7 px-6 md:grid-cols-[542fr_490fr] md:gap-10 md:px-10 lg:my-auto lg:py-3">
         <div className="order-2 md:order-1">
           <Reveal>
             <Eyebrow className="!mb-0 text-sm font-bold !tracking-[0.2em] text-coral" ruleClassName="bg-coral">
@@ -87,12 +87,12 @@ export default function Hero() {
 
         <div className="order-1 md:order-2">
           <Reveal delay={150}>
-            <div className="relative mx-auto max-w-[18rem] pr-4 pb-4 md:max-w-[min(420px,88%)] md:pr-0 md:pb-0 lg:max-w-[min(420px,88%,calc((100svh-13rem)*0.8))]">
+            <div className="relative mx-auto max-w-[11rem] pr-3 pb-3 md:max-w-[min(420px,88%)] md:pr-0 md:pb-0 lg:max-w-[min(420px,88%,calc((100svh-13rem)*0.8))]">
               <div
-                className="absolute top-4 right-0 bottom-0 left-4 rounded-[2rem] bg-honey/85 md:top-[1.125rem] md:-right-[1.125rem] md:-bottom-[1.125rem] md:left-[1.125rem]"
+                className="absolute top-3 right-0 bottom-0 left-3 rounded-3xl bg-honey/85 md:rounded-[2rem] md:top-[1.125rem] md:-right-[1.125rem] md:-bottom-[1.125rem] md:left-[1.125rem]"
                 aria-hidden="true"
               />
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-paper">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-paper md:rounded-[2rem]">
                 <HeroPhoto />
               </div>
             </div>

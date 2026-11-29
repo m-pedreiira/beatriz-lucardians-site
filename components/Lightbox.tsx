@@ -32,6 +32,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange }: Light
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const goPrev = () => onIndexChange((index - 1 + items.length) % items.length);
   const goNext = () => onIndexChange((index + 1) % items.length);
@@ -80,6 +81,16 @@ export default function Lightbox({ items, index, onClose, onIndexChange }: Light
   const item = items[index];
   const several = items.length > 1;
 
+  // A video starts as soon as it is opened; without sound if the browser insists.
+  useEffect(() => {
+    const video = videoRef.current;
+    video?.play().catch((error: DOMException) => {
+      if (error.name !== "NotAllowedError") return;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }, [item.file]);
+
   // Rendered on <body> so no transformed ancestor can trap the fixed overlay.
   return createPortal(
     <div
@@ -116,6 +127,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange }: Light
         {item.type === "video" ? (
           <video
             key={item.file}
+            ref={videoRef}
             src={item.file}
             poster={item.poster}
             controls

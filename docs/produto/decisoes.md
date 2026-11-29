@@ -32,3 +32,8 @@
 | 2026-11-28 | Com mais de 10 itens, o carrossel mostra contador e barra de progresso no lugar dos pontos. | 29 pontos não cabem bem na tela. |
 | 2026-11-28 | A galeria ficou com um só dos dois retratos de blusa azul (28 itens). Site publicado em seguida; guardar as autorizações de uso de imagem das pessoas que aparecem. | Pedido do dono do projeto. |
 | 2026-11-28 | Cada foto do carrossel fica 4 segundos na tela (antes: 4,5). | Pedido do dono do projeto. |
+| 2026-11-29 | O vídeo do centro da galeria começa sozinho e sem som; o carrossel espera o vídeo terminar (substitui a troca a cada 4 s nos vídeos). Ampliado, toca com som. | Pedido do dono do projeto. Navegadores só iniciam vídeos sozinhos sem som. |
+| 2026-11-29 | Nos procedimentos, vários cards podem ficar abertos e a tela só desce se a descrição passar do fim, como nas perguntas frequentes. | No celular, fechar o card anterior fazia o conteúdo se mexer longe do toque. |
+| 2026-11-29 | Em "Atendimentos" no celular, o conteúdo de cada fase alinha pelo topo. | Padronizar o espaço acima das ilustrações. |
+| 2026-11-29 | Em "Sobre" no celular, a foto vem entre o título e o texto; as fotos da abertura e de "Sobre" ficaram menores. | Pedido do dono do projeto, com o site do Dr. André Rufino como referência. |
+| 2026-11-29 | O link "Lattes" passa a se chamar "Currículo Científico (Lattes)". | Nome definido no Figma pelo dono do projeto. |

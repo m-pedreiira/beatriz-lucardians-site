@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { withBasePath } from "@/lib/base-path";
 import { galleryItems, type GalleryItem } from "@/lib/gallery";
 import Eyebrow from "./Eyebrow";
@@ -13,6 +13,14 @@ const total = galleryItems.length;
 const several = total > 1;
 // Beyond this, one dot per item no longer fits: show a counter and a progress bar.
 const MAX_DOTS = 10;
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 /** Signed distance from the centered item, wrapping around: …, -2, -1, 0, 1, 2, … */
 function offsetFrom(i: number, index: number) {
@@ -38,7 +46,75 @@ function frameStyle(offset: number): React.CSSProperties {
   };
 }
 
-function Slide({ item, active, near }: { item: GalleryItem; active: boolean; near: boolean }) {
+/** The centered video, playing without sound on top of its cover. */
+function CarouselVideo({
+  item,
+  play,
+  loop,
+  onRunning,
+  onBlocked,
+  onEnded,
+}: {
+  item: GalleryItem;
+  play: boolean;
+  loop: boolean;
+  onRunning: (file: string | null) => void;
+  onBlocked: (file: string) => void;
+  onEnded: () => void;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (!play) {
+      video.pause();
+      return;
+    }
+    // Browsers only start a video on their own when it is muted.
+    video.muted = true;
+    video.play().catch((error: DOMException) => {
+      // AbortError only means it was paused before it could start.
+      if (error.name !== "AbortError") onBlocked(item.file);
+    });
+  }, [play, item.file, onBlocked]);
+
+  // Leaving the center removes the video, so it starts over next time.
+  useEffect(() => () => onRunning(null), [onRunning]);
+
+  return (
+    <video
+      ref={ref}
+      src={item.file}
+      muted
+      playsInline
+      loop={loop}
+      preload="auto"
+      onPlaying={() => onRunning(item.file)}
+      onPause={() => onRunning(null)}
+      onEnded={onEnded}
+      onError={() => onBlocked(item.file)}
+      aria-hidden="true"
+      tabIndex={-1}
+      style={{ objectPosition: item.position }}
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
+
+function Slide({
+  item,
+  active,
+  near,
+  running,
+  children,
+}: {
+  item: GalleryItem;
+  active: boolean;
+  near: boolean;
+  running: boolean;
+  children?: React.ReactNode;
+}) {
   // Only the frames on screen, or about to be, download their picture.
   const image = near ? (item.type === "foto" ? item.file : item.poster) : undefined;
 
@@ -55,7 +131,8 @@ function Slide({ item, active, near }: { item: GalleryItem; active: boolean; nea
           className="object-cover"
         />
       )}
-      {item.type === "video" && (
+      {children}
+      {item.type === "video" && !running && (
         <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <span
             className={`flex items-center justify-center rounded-full bg-paper/90 text-accent shadow-md transition-all ${
@@ -101,20 +178,51 @@ export default function Gallery() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const [keyboardOn, setKeyboardOn] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  // File of the video that is playing, and of one the device refused to start.
+  const [runningFile, setRunningFile] = useState<string | null>(null);
+  const [blockedFile, setBlockedFile] = useState<string | null>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false
+  );
+  const regionRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
   const dragged = useRef(false);
   const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const step = useCallback((delta: number) => setIndex((i) => (i + delta + total) % total), []);
 
+  // Videos only play while the gallery is on the screen.
+  useEffect(() => {
+    const region = regionRef.current;
+    if (!region) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.intersectionRatio >= 0.35), {
+      threshold: [0, 0.35],
+    });
+    observer.observe(region);
+    return () => observer.disconnect();
+  }, []);
+
   // Rotates on its own, even with the mouse over it. It waits while a photo is open or
   // someone is browsing with the keyboard, and stops with the pause button.
+  const rotating = several && playing && !keyboardOn && openIndex === null && !reducedMotion;
+  const current = galleryItems[index];
+  const showVideo = current.type === "video" && onScreen && !reducedMotion;
+  // A video on screen moves the carousel when it ends, instead of after a fixed time.
+  const waitsForVideo = showVideo && blockedFile !== current.file;
+
   useEffect(() => {
-    if (!several || !playing || keyboardOn || openIndex !== null) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!rotating || waitsForVideo) return;
     const id = setTimeout(() => step(1), AUTOPLAY_MS);
     return () => clearTimeout(id);
-  }, [index, playing, keyboardOn, openIndex, step]);
+  }, [index, rotating, waitsForVideo, step]);
+
+  const onVideoRunning = useCallback((file: string | null) => {
+    setRunningFile(file);
+    if (file) setBlockedFile(null);
+  }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -137,6 +245,7 @@ export default function Gallery() {
       <Reveal delay={120} className="pt-2">
         {/* --w is the center photo width; it shrinks on short screens so everything fits. */}
         <div
+          ref={regionRef}
           role="region"
           aria-roledescription="carrossel"
           aria-label="Galeria de fotos e vídeos"
@@ -197,7 +306,23 @@ export default function Gallery() {
                       : "transition-[transform,opacity,box-shadow] duration-500 ease-out motion-reduce:transition-none"
                   } ${active ? "shadow-[0_18px_40px_-14px_rgb(42_35_30/0.35)]" : ""}`}
                 >
-                  <Slide item={item} active={active} near={Math.abs(offset) <= 3} />
+                  <Slide
+                    item={item}
+                    active={active}
+                    near={Math.abs(offset) <= 3}
+                    running={runningFile === item.file}
+                  >
+                    {active && showVideo && (
+                      <CarouselVideo
+                        item={item}
+                        play={playing && openIndex === null}
+                        loop={!rotating}
+                        onRunning={onVideoRunning}
+                        onBlocked={setBlockedFile}
+                        onEnded={() => rotating && step(1)}
+                      />
+                    )}
+                  </Slide>
                 </button>
               );
             })}
@@ -242,7 +367,7 @@ export default function Gallery() {
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
-                  aria-label={playing ? "Pausar a rotação" : "Retomar a rotação"}
+                  aria-label={playing ? "Pausar a galeria" : "Retomar a galeria"}
                   className="ml-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 motion-reduce:hidden"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

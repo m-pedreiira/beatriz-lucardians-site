@@ -7,8 +7,8 @@ import photo from "@/lib/hero-photo.json";
 const FRAMING = { width: "150.09%", height: "180%", left: "-5.7%", top: "-49%" };
 
 // The image is drawn at 150% of the frame, which is up to 420px wide on desktop
-// and up to 272px on phones.
-const SIZES = "(min-width: 768px) 630px, min(408px, calc(150vw - 96px))";
+// and 164px wide on phones.
+const SIZES = "(min-width: 768px) 630px, 246px";
 
 const srcSet = (ext: string) =>
   photo.widths.map((w) => `${withBasePath(`/images/hero/hero-${w}.${ext}`)} ${w}w`).join(", ");

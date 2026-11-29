@@ -138,7 +138,8 @@ export default function LifeStages() {
             })}
           </div>
 
-          {/* All panels share one grid cell, so the section keeps the height of the longest text. */}
+          {/* All panels share one grid cell, so the section keeps the height of the longest text.
+              On phones they align to the top: the space above every illustration is the same. */}
           <div className="relative mt-2 grid rounded-[2rem] bg-paper">
             {([-1, 1] as const).map((delta) => (
               <button
@@ -170,7 +171,7 @@ export default function LifeStages() {
                   id={`fase-painel-${i}`}
                   aria-labelledby={`fase-${i}`}
                   tabIndex={active ? 0 : -1}
-                  className={`col-start-1 row-start-1 grid content-center items-center gap-4 rounded-[2rem] p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:px-14 md:py-[clamp(1rem,2.5svh,1.5rem)] ${
+                  className={`col-start-1 row-start-1 grid content-start items-center gap-4 rounded-[2rem] p-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:content-center md:gap-10 md:px-14 md:py-[clamp(1rem,2.5svh,1.5rem)] ${
                     // Only the incoming panel fades, so two texts never show on top of each other.
                     active ? "visible opacity-100 transition-opacity duration-300" : "invisible opacity-0"
                   }`}

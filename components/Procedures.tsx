@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { withBasePath } from "@/lib/base-path";
 import { procedures, type Dot, type Procedure } from "@/lib/content";
-import { keepInPlace } from "@/lib/keep-in-place";
+import { revealOpened } from "@/lib/reveal-opened";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 
@@ -18,16 +18,19 @@ const tints: Record<Dot, string> = {
 function Card({
   procedure,
   id,
-  open,
+  pinned,
+  hovered,
   onToggle,
   onHover,
 }: {
   procedure: Procedure;
   id: string;
-  open: boolean;
-  onToggle: (card: HTMLElement) => void;
+  pinned: boolean;
+  hovered: boolean;
+  onToggle: () => void;
   onHover: (hovering: boolean) => void;
 }) {
+  const open = pinned || hovered;
   const Icon = procedure.icon;
   const description = "px-1 pt-2 font-sans text-base leading-normal text-ink-soft md:text-[0.9375rem]";
 
@@ -53,7 +56,7 @@ function Card({
             type="button"
             aria-expanded={open}
             aria-controls={id}
-            onClick={(e) => onToggle(e.currentTarget.closest("li")!)}
+            onClick={onToggle}
             className="flex w-full items-center gap-4 text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:!outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent md:flex-col md:gap-0 md:text-center"
           >
             <span
@@ -79,6 +82,12 @@ function Card({
         </h3>
         <div
           id={id}
+          onTransitionEnd={(e) => {
+            const grew = e.target === e.currentTarget && e.propertyName === "grid-template-rows";
+            if (!pinned || !grew) return;
+            // Phones keep a larger gap: the browser's address bar floats over the bottom.
+            revealOpened(e.currentTarget.closest("li")!, window.innerWidth < 768 ? 72 : 16);
+          }}
           className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
             open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
           }`}
@@ -93,9 +102,18 @@ function Card({
 }
 
 export default function Procedures() {
-  // A click or tap keeps one card open; the mouse also opens the card under it.
-  const [pinned, setPinned] = useState<number | null>(null);
+  // Cards stay open until clicked again, so opening one never moves the cards above.
+  // The mouse also opens the card under it.
+  const [pinned, setPinned] = useState<ReadonlySet<number>>(new Set());
   const [hovered, setHovered] = useState<number | null>(null);
+
+  const toggle = (index: number) => {
+    setPinned((current) => {
+      const next = new Set(current);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+  };
 
   return (
     <section id="procedimentos" className="relative overflow-hidden bg-gold-soft/33 py-section">
@@ -125,13 +143,10 @@ export default function Procedures() {
                 key={procedure.title}
                 id={`procedimento-${i}`}
                 procedure={procedure}
-                open={pinned === i || hovered === i}
+                pinned={pinned.has(i)}
+                hovered={hovered === i}
                 onHover={(hovering) => setHovered(hovering ? i : null)}
-                onToggle={(card) => {
-                  // On phones, closing the card above would push this one off screen.
-                  keepInPlace(card);
-                  setPinned(pinned === i ? null : i);
-                }}
+                onToggle={() => toggle(i)}
               />
             ))}
           </ul>
