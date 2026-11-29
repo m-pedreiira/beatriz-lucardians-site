@@ -18,6 +18,8 @@
   --color-coral: #ed5d5b;
   --color-blue: #5994cc;
   --color-mint: #9fc7aa;
+  /* Darker mint for buttons: light text on the pale one looks disabled. */
+  --color-mint-deep: #3b7653;
   --color-blush: #f6d9e4;
   --color-blush-soft: #fbeef3;
   --color-sage: #bcdac6;

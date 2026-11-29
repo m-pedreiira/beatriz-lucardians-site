@@ -42,6 +42,7 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 - Fica claro que dá para clicar: cada ponto da linha mostra uma miniatura da fase, há setas para a fase anterior e a próxima, e a frase "Clique em uma fase para conhecer" aparece acima da linha.
 - As 7 fases e seus textos atuais, sem reescrever. Texto de no mínimo 16 px no celular.
 - No celular, o espaço acima da ilustração é igual em todas as fases (o mesmo de "Infância").
+- A linha do tempo nunca mostra barra de rolagem. A partir da largura de tablet, as 7 fases cabem lado a lado; no celular, desliza com o dedo.
 
 ## R5 — Galeria
 
@@ -63,9 +64,9 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 ## R7 — Perguntas frequentes
 
-- Só as perguntas aparecem de início. Várias respostas podem ficar abertas; cada uma fecha quando clicada de novo.
+- Só as perguntas aparecem de início. Uma resposta aberta por vez: abrir uma fecha a anterior; clicar na aberta a fecha.
 - Abre e fecha somente por clique, toque, Enter ou Espaço (passar o mouse não abre).
-- A tela nunca rola para cima sozinha: a pergunta clicada abre para baixo. A tela só desce, o mínimo necessário, se a resposta passar do fim.
+- A pergunta clicada não sai do lugar enquanto a anterior fecha. Depois, a tela só desce, o mínimo necessário, se a resposta passar do fim.
 
 ## R8 — Foto do hero
 
@@ -77,3 +78,8 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 - No celular, a ordem em "Sobre" é: título, foto, texto.
 - No celular, a foto da abertura e a de "Sobre" são pequenas, em torno de 40% a 45% da largura da tela (referência: site do Dr. André Rufino).
 - O link do currículo se chama "Currículo Científico (Lattes)".
+
+## R10 — Botões da abertura
+
+- No celular, a ordem é: texto, linha divisória com os destaques (UFMG, CRO e odontologia inclusiva) e depois "Conversar no WhatsApp" e "Conheça a Dra. Beatriz". No computador a ordem não muda.
+- Os botões de WhatsApp da abertura e do menu usam um verde escuro com texto claro, com contraste que não deixa o botão parecer desativado.

@@ -28,7 +28,7 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-7 px-6 md:grid-cols-[542fr_490fr] md:gap-10 md:px-10 lg:my-auto lg:py-3">
-        <div className="order-2 md:order-1">
+        <div className="order-2 flex flex-col md:order-1">
           <Reveal>
             <Eyebrow className="!mb-0 text-sm font-bold !tracking-[0.2em] text-coral" ruleClassName="bg-coral">
               Cirurgiã-dentista · Belo Horizonte
@@ -43,13 +43,14 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={120}>
-            <div className="flex flex-wrap items-center gap-4 pt-9 lg:pt-[clamp(1.25rem,3.5svh,2.25rem)]">
+          {/* On phones the buttons come after the credentials. */}
+          <Reveal delay={120} className="order-last md:order-none">
+            <div className="flex flex-wrap items-center gap-4 pt-6 md:pt-9 lg:pt-[clamp(1.25rem,3.5svh,2.25rem)]">
               <a
                 href={CONTACT.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-mint px-7 py-3.5 font-sans text-[0.95rem] font-bold text-cream transition-[filter] hover:brightness-90"
+                className="rounded-full bg-mint-deep px-7 py-3.5 font-sans text-[0.95rem] font-bold text-paper transition-[filter] hover:brightness-90"
               >
                 Conversar no WhatsApp
               </a>
@@ -63,7 +64,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={220}>
-            <div className="pt-12 lg:pt-[clamp(1.25rem,4.5svh,3rem)]">
+            <div className="pt-8 md:pt-12 lg:pt-[clamp(1.25rem,4.5svh,3rem)]">
               <dl className="grid max-w-lg grid-cols-1 gap-4 border-t border-line pt-8 pb-1.5 sm:grid-cols-3 lg:pt-[clamp(1rem,3svh,2rem)]">
                 {highlights.map((item) => (
                   <div key={item.label} className="flex items-start gap-3">

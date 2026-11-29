@@ -37,3 +37,7 @@
 | 2026-11-29 | Em "Atendimentos" no celular, o conteúdo de cada fase alinha pelo topo. | Padronizar o espaço acima das ilustrações. |
 | 2026-11-29 | Em "Sobre" no celular, a foto vem entre o título e o texto; as fotos da abertura e de "Sobre" ficaram menores. | Pedido do dono do projeto, com o site do Dr. André Rufino como referência. |
 | 2026-11-29 | O link "Lattes" passa a se chamar "Currículo Científico (Lattes)". | Nome definido no Figma pelo dono do projeto. |
+| 2026-11-29 | Nas perguntas frequentes volta a abrir uma resposta por vez (substitui "várias abertas"); a pergunta clicada é mantida no mesmo lugar da tela. | Pedido do dono do projeto. Manter a pergunta parada evita o movimento estranho que motivou a decisão de 2026-11-27. |
+| 2026-11-29 | No celular, os botões da abertura vêm depois dos destaques (UFMG, CRO, odontologia inclusiva). | Pedido do dono do projeto. |
+| 2026-11-29 | Os botões de WhatsApp da abertura e do menu passam do verde claro para um verde escuro (#3b7653). | O botão parecia bloqueado, por falta de contraste. O menu acompanha para manter o padrão. |
+| 2026-11-29 | A linha do tempo não mostra barra de rolagem em nenhum tamanho de tela; as 7 fases ficam lado a lado a partir de 768 px (antes: 1024 px). | Pedido do dono do projeto. |

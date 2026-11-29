@@ -16,7 +16,7 @@ export default function LifeStages() {
   const listRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // On narrow screens the timeline scrolls sideways: bring a stage to the middle
+  // On phones the timeline scrolls sideways: bring a stage to the middle
   // (moves only the timeline, never the page).
   const center = useCallback((i: number, behavior?: ScrollBehavior) => {
     const list = listRef.current;
@@ -82,7 +82,8 @@ export default function LifeStages() {
             role="tablist"
             aria-label="Fases da vida"
             onKeyDown={onKeyDown}
-            className="relative -mx-6 flex snap-x snap-proximity overflow-x-auto scroll-smooth px-3 [scrollbar-width:thin] motion-reduce:scroll-auto md:-mx-10 md:px-7 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0"
+            // Never shows a scrollbar: from md up the seven stages fit side by side.
+            className="relative -mx-6 flex snap-x snap-proximity overflow-x-auto scroll-smooth px-3 [scrollbar-width:none] motion-reduce:scroll-auto md:mx-0 md:grid md:grid-cols-7 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {lifeStages.map((stage, i) => {
               const active = i === selected;
@@ -99,7 +100,7 @@ export default function LifeStages() {
                   aria-controls={`fase-painel-${i}`}
                   tabIndex={active ? 0 : -1}
                   onClick={() => select(i)}
-                  className="group flex w-36 shrink-0 cursor-pointer snap-center flex-col items-center rounded-xl px-1 pb-3 focus-visible:!-outline-offset-2 lg:w-auto"
+                  className="group flex w-36 shrink-0 cursor-pointer snap-center flex-col items-center rounded-xl px-1 pb-3 focus-visible:!-outline-offset-2 md:w-auto md:px-0.5 lg:px-1"
                 >
                   {/* The rule runs behind the dots, from the first stage to the last. */}
                   <span className="relative flex h-[4.75rem] w-[calc(100%+0.5rem)] items-center justify-center">
@@ -127,7 +128,7 @@ export default function LifeStages() {
                     </span>
                   </span>
                   <span
-                    className={`mt-1 font-sans text-sm leading-snug font-semibold tracking-[0.06em] text-balance uppercase transition-colors lg:text-xs ${
+                    className={`mt-1 font-sans text-sm leading-snug font-semibold tracking-[0.06em] text-balance uppercase transition-colors md:text-[0.6875rem] md:tracking-normal lg:text-xs lg:tracking-[0.06em] ${
                       active ? "text-ink" : "text-ink-soft group-hover:text-ink"
                     }`}
                   >

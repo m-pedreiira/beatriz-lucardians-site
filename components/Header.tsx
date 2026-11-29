@@ -77,7 +77,7 @@ export default function Header() {
             href={CONTACT.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-mint px-5 py-2.5 font-display text-[0.9rem] leading-[1.35rem] whitespace-nowrap text-cream transition-[filter] hover:brightness-90"
+            className="rounded-full bg-mint-deep px-5 py-2.5 font-display text-[0.9rem] leading-[1.35rem] whitespace-nowrap text-paper transition-[filter] hover:brightness-90"
           >
             Fale no WhatsApp
           </a>
@@ -127,7 +127,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-5 shrink-0 rounded-full bg-mint px-5 py-3.5 text-center font-display text-cream"
+              className="mt-5 shrink-0 rounded-full bg-mint-deep px-5 py-3.5 text-center font-display text-paper"
             >
               Fale no WhatsApp
             </a>
