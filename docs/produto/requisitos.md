@@ -64,9 +64,9 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 ## R7 — Perguntas frequentes
 
-- Só as perguntas aparecem de início. Uma resposta aberta por vez: abrir uma fecha a anterior; clicar na aberta a fecha.
+- Só as perguntas aparecem de início. Várias respostas podem ficar abertas; cada uma fecha quando clicada de novo (decisão de 2026-12-01: "uma por vez" fazia a tela pular no iPhone).
 - Abre e fecha somente por clique, toque, Enter ou Espaço (passar o mouse não abre).
-- A pergunta clicada não sai do lugar enquanto a anterior fecha. Depois, a tela só desce, o mínimo necessário, se a resposta passar do fim.
+- A tela nunca rola para cima sozinha: a pergunta clicada abre para baixo. A tela só desce, o mínimo necessário, se a resposta passar do fim.
 
 ## R8 — Foto do hero
 

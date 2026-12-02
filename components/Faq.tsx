@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { faq, type Dot } from "@/lib/content";
-import { keepInPlace } from "@/lib/keep-in-place";
 import { revealOpened } from "@/lib/reveal-opened";
 import Reveal from "./Reveal";
 import RichText from "./RichText";
@@ -16,14 +15,15 @@ const dotColors: Record<Dot, string> = {
 };
 
 export default function Faq() {
-  // One answer at a time. The clicked question stays where it is while the other closes.
-  const [openItem, setOpenItem] = useState<number | null>(null);
-  const release = useRef<() => void>(undefined);
+  // Answers stay open until clicked again, so opening one never moves the questions above.
+  const [openItems, setOpenItems] = useState<ReadonlySet<number>>(new Set());
 
-  const toggle = (index: number, question: HTMLElement) => {
-    release.current?.();
-    release.current = keepInPlace(question);
-    setOpenItem((current) => (current === index ? null : index));
+  const toggle = (index: number) => {
+    setOpenItems((current) => {
+      const next = new Set(current);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
   };
 
   return (
@@ -34,9 +34,9 @@ export default function Faq() {
         </Reveal>
 
         <Reveal delay={120} className="pt-block">
-          <ul className="flex flex-col [overflow-anchor:none]">
+          <ul className="flex flex-col">
             {faq.map((item, i) => {
-              const open = openItem === i;
+              const open = openItems.has(i);
               return (
                 <li key={item.question} className="border-t border-ink/10 last:border-b">
                   <h3>
@@ -45,7 +45,7 @@ export default function Faq() {
                       id={`pergunta-${i}`}
                       aria-expanded={open}
                       aria-controls={`resposta-${i}`}
-                      onClick={(e) => toggle(i, e.currentTarget.closest("li")!)}
+                      onClick={() => toggle(i)}
                       className="group flex w-full cursor-pointer items-center gap-4 px-3 py-4 text-left transition-colors hover:bg-ink/4 focus-visible:!-outline-offset-2"
                     >
                       <span className={`h-2 w-2 shrink-0 rounded-full ${dotColors[item.dot]}`} aria-hidden="true" />
@@ -70,13 +70,7 @@ export default function Faq() {
                     aria-labelledby={`pergunta-${i}`}
                     onTransitionEnd={(e) => {
                       const grew = e.target === e.currentTarget && e.propertyName === "grid-template-rows";
-                      if (!open || !grew) return;
-                      const item = e.currentTarget.closest("li")!;
-                      // Next frame: the last size change has been handled by then.
-                      requestAnimationFrame(() => {
-                        release.current?.();
-                        revealOpened(item);
-                      });
+                      if (open && grew) revealOpened(e.currentTarget.closest("li")!);
                     }}
                     className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
                       open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
