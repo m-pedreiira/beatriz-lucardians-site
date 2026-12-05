@@ -173,7 +173,12 @@ function ArrowButton({ direction, onClick }: { direction: "prev" | "next"; onCli
   );
 }
 
+// With an empty list (lib/gallery.ts) the section is left out.
 export default function Gallery() {
+  return galleryItems.length > 0 ? <Carousel /> : null;
+}
+
+function Carousel() {
   const [index, setIndex] = useState(Math.min(1, total - 1));
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
