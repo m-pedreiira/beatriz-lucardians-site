@@ -139,6 +139,15 @@ body {
   overflow-x: clip;
 }
 
+/* No "save image" on long press (iPhone), dragging or selecting photos and videos.
+   See also components/ProtectMedia.tsx. */
+img,
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 ::selection {
   background: var(--color-accent-soft);
   color: var(--color-ink);

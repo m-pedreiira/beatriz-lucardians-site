@@ -131,6 +131,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange }: Light
             src={item.file}
             poster={item.poster}
             controls
+            controlsList="nodownload"
             playsInline
             preload="metadata"
             aria-label={item.alt}

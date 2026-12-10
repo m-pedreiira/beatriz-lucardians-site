@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Livvic, Manrope } from "next/font/google";
 import "./globals.css";
+import ProtectMedia from "@/components/ProtectMedia";
 import { withBasePath } from "@/lib/base-path";
 import { SITE } from "@/lib/site";
 
@@ -73,6 +74,7 @@ export default function RootLayout({
           Pular para o conteúdo
         </a>
         {children}
+        <ProtectMedia />
       </body>
     </html>
   );

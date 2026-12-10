@@ -83,3 +83,16 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 - No celular, a ordem é: texto, linha divisória com os destaques (UFMG, CRO e odontologia inclusiva) e depois "Conversar no WhatsApp" e "Conheça a Dra. Beatriz". No computador a ordem não muda.
 - Os botões de WhatsApp da abertura e do menu usam um verde escuro com texto claro, com contraste que não deixa o botão parecer desativado.
+
+## R11 — Dificultar a cópia de fotos e vídeos
+
+**Situação:** implementado (2026-12-09)
+
+**Critérios de aceite**
+
+- Clicar com o botão direito, ou segurar o dedo, em uma foto ou vídeo não oferece salvar ou copiar.
+- Arrastar uma foto para fora do site não funciona.
+- O player do vídeo ampliado não mostra a opção de baixar (nos navegadores que permitem escondê-la).
+- A aparência e o uso do site (clicar, ampliar, arrastar o carrossel) não mudam.
+
+É uma barreira para o visitante comum, não uma proteção total: prints e as ferramentas do navegador continuam funcionando.
