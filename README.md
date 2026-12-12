@@ -35,7 +35,6 @@ components/
   About.tsx         # "Sobre" e formação
   LifeStages.tsx    # "Atendimentos": linha do tempo das fases da vida
   Gallery.tsx       # carrossel de fotos e vídeos
-  Lightbox.tsx      # visualização ampliada (teclado + toque)
   Procedures.tsx    # cards de "Procedimentos e tratamentos"
   Faq.tsx           # "Perguntas frequentes"
   CtaBand.tsx       # convite ao contato
@@ -90,7 +89,7 @@ Resolução mínima recomendada: **1600×2400** (vertical, 2:3), direto da câme
 - **Tailwind CSS v4** (tokens de design via `@theme` em `app/globals.css`)
 - **next/font** (Livvic + Manrope, self-hosted, sem chamadas externas em runtime)
 - **Tabler Icons** (ícones dos procedimentos; só os usados entram no site)
-- Sem bibliotecas de animação ou de galeria/lightbox — o scroll-reveal (`Reveal.tsx`) e o lightbox (`Lightbox.tsx`) são componentes próprios, pequenos e sem dependências, para manter o site leve.
+- Sem bibliotecas de animação ou de galeria/lightbox — o scroll-reveal (`Reveal.tsx`) é um componente próprio, pequeno e sem dependências, para manter o site leve.
 
 ---
 

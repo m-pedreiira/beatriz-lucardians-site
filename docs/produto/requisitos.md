@@ -48,12 +48,11 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 - Fica antes de Procedimentos.
 - Carrossel com a foto do centro em destaque e as vizinhas ao lado, com fotos e vídeos a partir de uma lista de dados e carregamento sob demanda.
-- Passa sozinho, mesmo com o mouse em cima, com botão de pausar. Espera durante o uso por teclado e com a foto ampliada, e não passa quando há "reduzir movimento".
+- Passa sozinho, mesmo com o mouse em cima, com botão de pausar. Espera durante o uso por teclado e não passa quando há "reduzir movimento".
 - Navegação por setas, pontos, arrasto (mouse ou dedo) e teclado.
-- Imagem abre ampliada; fecha por botão, Esc ou clique fora.
+- Clicar ou tocar em uma foto ou vídeo não faz nada: não amplia nem muda o item do centro (decisão de 2026-12-12).
 - O vídeo do centro começa sozinho, sem som, quando a galeria está na tela, e o carrossel só passa quando ele termina. O botão de pausar para o vídeo e a rotação.
-- Com "reduzir movimento", ou quando o aparelho bloqueia o início automático (ex.: modo de pouca energia do iPhone), aparecem a capa e o botão de tocar.
-- Ao ampliar, o vídeo tem controles e começa a tocar com som, porque a pessoa clicou nele.
+- Com "reduzir movimento", ou quando o aparelho bloqueia o início automático (ex.: modo de pouca energia do iPhone), aparece só a capa do vídeo, sem como tocá-lo.
 
 ## R6 — Procedimentos em cards
 
@@ -92,7 +91,6 @@ Ao clicar em qualquer link de WhatsApp do site, a conversa abre com esta mensage
 
 - Clicar com o botão direito, ou segurar o dedo, em uma foto ou vídeo não oferece salvar ou copiar.
 - Arrastar uma foto para fora do site não funciona.
-- O player do vídeo ampliado não mostra a opção de baixar (nos navegadores que permitem escondê-la).
-- A aparência e o uso do site (clicar, ampliar, arrastar o carrossel) não mudam.
+- A aparência e o uso do site (arrastar o carrossel, setas, pontos) não mudam.
 
 É uma barreira para o visitante comum, não uma proteção total: prints e as ferramentas do navegador continuam funcionando.

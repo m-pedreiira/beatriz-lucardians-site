@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { withBasePath } from "@/lib/base-path";
 import { galleryItems, type GalleryItem } from "@/lib/gallery";
 import Eyebrow from "./Eyebrow";
-import Lightbox from "./Lightbox";
 import Reveal from "./Reveal";
 
 const AUTOPLAY_MS = 4000;
@@ -104,15 +103,11 @@ function CarouselVideo({
 
 function Slide({
   item,
-  active,
   near,
-  running,
   children,
 }: {
   item: GalleryItem;
-  active: boolean;
   near: boolean;
-  running: boolean;
   children?: React.ReactNode;
 }) {
   // Only the frames on screen, or about to be, download their picture.
@@ -132,19 +127,6 @@ function Slide({
         />
       )}
       {children}
-      {item.type === "video" && !running && (
-        <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <span
-            className={`flex items-center justify-center rounded-full bg-paper/90 text-accent shadow-md transition-all ${
-              active ? "h-20 w-20" : "h-14 w-14"
-            }`}
-          >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
-            </svg>
-          </span>
-        </span>
-      )}
     </>
   );
 }
@@ -180,12 +162,10 @@ export default function Gallery() {
 
 function Carousel() {
   const [index, setIndex] = useState(Math.min(1, total - 1));
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const [keyboardOn, setKeyboardOn] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
-  // File of the video that is playing, and of one the device refused to start.
-  const [runningFile, setRunningFile] = useState<string | null>(null);
+  // File of a video the device refused to start.
   const [blockedFile, setBlockedFile] = useState<string | null>(null);
   const reducedMotion = useSyncExternalStore(
     subscribeToMotion,
@@ -194,8 +174,6 @@ function Carousel() {
   );
   const regionRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
-  const dragged = useRef(false);
-  const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const step = useCallback((delta: number) => setIndex((i) => (i + delta + total) % total), []);
 
@@ -210,9 +188,9 @@ function Carousel() {
     return () => observer.disconnect();
   }, []);
 
-  // Rotates on its own, even with the mouse over it. It waits while a photo is open or
-  // someone is browsing with the keyboard, and stops with the pause button.
-  const rotating = several && playing && !keyboardOn && openIndex === null && !reducedMotion;
+  // Rotates on its own, even with the mouse over it. It waits while someone is browsing
+  // with the keyboard, and stops with the pause button.
+  const rotating = several && playing && !keyboardOn && !reducedMotion;
   const current = galleryItems[index];
   const showVideo = current.type === "video" && onScreen && !reducedMotion;
   // A video on screen moves the carousel when it ends, instead of after a fixed time.
@@ -225,17 +203,13 @@ function Carousel() {
   }, [index, rotating, waitsForVideo, step]);
 
   const onVideoRunning = useCallback((file: string | null) => {
-    setRunningFile(file);
     if (file) setBlockedFile(null);
   }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
-    const next = (index + (e.key === "ArrowLeft" ? -1 : 1) + total) % total;
-    setIndex(next);
-    // Keep the keyboard on the centered photo.
-    if ((e.target as HTMLElement).dataset.slide) slideRefs.current[next]?.focus({ preventScroll: true });
+    step(e.key === "ArrowLeft" ? -1 : 1);
   };
 
   return (
@@ -263,16 +237,12 @@ function Carousel() {
             className="relative h-[calc(var(--w)*1.25+1.25rem)] touch-pan-y select-none [perspective:1600px]"
             onPointerDown={(e) => {
               dragStart.current = e.clientX;
-              dragged.current = false;
             }}
             onPointerUp={(e) => {
               if (dragStart.current === null) return;
               const delta = e.clientX - dragStart.current;
               dragStart.current = null;
-              if (Math.abs(delta) > 40) {
-                dragged.current = true;
-                step(delta > 0 ? -1 : 1);
-              }
+              if (Math.abs(delta) > 40) step(delta > 0 ? -1 : 1);
             }}
             onPointerCancel={() => {
               dragStart.current = null;
@@ -284,43 +254,24 @@ function Carousel() {
               const hidden = Math.abs(offset) > 2;
 
               return (
-                <button
+                // Clicking a photo does nothing: only the arrows, dots, dragging and keys move.
+                // data-slide also keeps the copy protection (ProtectMedia) over the videos.
+                <div
                   key={item.file}
-                  ref={(el) => {
-                    slideRefs.current[i] = el;
-                  }}
-                  type="button"
                   data-slide="true"
-                  onClick={() => {
-                    // The click that ends a drag only moves the carousel.
-                    if (dragged.current) {
-                      dragged.current = false;
-                      return;
-                    }
-                    if (active) setOpenIndex(i);
-                    else setIndex(i);
-                  }}
                   aria-hidden={!active}
-                  tabIndex={active ? 0 : -1}
-                  aria-haspopup={active ? "dialog" : undefined}
-                  aria-label={`${item.type === "video" ? "Assistir vídeo" : "Ampliar foto"}: ${item.alt}`}
                   style={frameStyle(offset)}
-                  className={`absolute top-2 left-[calc(50%-var(--w)/2)] h-[calc(var(--w)*1.25)] w-(--w) cursor-pointer overflow-hidden rounded-[1.75rem] bg-sage-soft focus-visible:!outline-offset-4 ${
+                  className={`absolute top-2 left-[calc(50%-var(--w)/2)] h-[calc(var(--w)*1.25)] w-(--w) overflow-hidden rounded-[1.75rem] bg-sage-soft ${
                     hidden
                       ? "pointer-events-none invisible"
                       : "transition-[transform,opacity,box-shadow] duration-500 ease-out motion-reduce:transition-none"
                   } ${active ? "shadow-[0_18px_40px_-14px_rgb(42_35_30/0.35)]" : ""}`}
                 >
-                  <Slide
-                    item={item}
-                    active={active}
-                    near={Math.abs(offset) <= 3}
-                    running={runningFile === item.file}
-                  >
+                  <Slide item={item} near={Math.abs(offset) <= 3}>
                     {active && showVideo && (
                       <CarouselVideo
                         item={item}
-                        play={playing && openIndex === null}
+                        play={playing}
                         loop={!rotating}
                         onRunning={onVideoRunning}
                         onBlocked={setBlockedFile}
@@ -328,7 +279,7 @@ function Carousel() {
                       />
                     )}
                   </Slide>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -385,18 +336,6 @@ function Carousel() {
         </div>
       </Reveal>
 
-      {openIndex !== null && (
-        <Lightbox
-          items={galleryItems}
-          index={openIndex}
-          onClose={() => setOpenIndex(null)}
-          onIndexChange={(i) => {
-            setOpenIndex(i);
-            // The carousel follows, so closing returns to the same photo.
-            setIndex(i);
-          }}
-        />
-      )}
     </section>
   );
 }
